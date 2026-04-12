@@ -216,8 +216,8 @@ A hotel might move a tertiary set (Set03) to its primary position. This changes 
 ** Scenario 2:  **
 Component Modification. If a hotel alters the actual components of its competitive set, a new entry must be created in the metrics_fact_costar table to properly record and align the updated set.
 
-
 When a match is found, the process will be able to match the row and pull the meta data for the required columns below.
+
 ---
 
 <br>
