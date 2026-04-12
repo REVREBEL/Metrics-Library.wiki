@@ -44,8 +44,8 @@ This document defines the required schema, processing logic, and data handling s
 
 | Field | Formula |
 |------|--------|
-| physical_capacity | External lookup |
-| cs_physical_capacity | External lookup |
+| available_rooms | External lookup |
+| cs_available_rooms | External lookup |
 | rms | ROUND(occ * (rooms_available / 100)) |
 | rms_py | ROUND(occ_py * (rooms_available_py / 100)) |
 | cs_rms | ROUND(cs_occ * (cs_rooms_available / 100)) |
