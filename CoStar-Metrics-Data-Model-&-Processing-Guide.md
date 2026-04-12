@@ -262,6 +262,7 @@ Once property + comp set match is confirmed, enrich with:
 
 ---
 
+
 ## 9. Competitive Set ID Definition
 
 ```
@@ -280,6 +281,10 @@ Example:
 
 ---
 
+<br>
+<br>
+
+
 ## 10. Week Number Logic
 
 - Week starts: Sunday
@@ -289,6 +294,9 @@ Example:
 > Note: This differs from ISO week standards (Monday-based).
 
 ---
+
+<br>
+<br>
 
 ## 11. metrics_fact_costar Table Schema
 
@@ -326,6 +334,9 @@ Example:
 
 ---
 
+<br>
+<br>
+
 ## 12. Additional Implementation Notes (Added for Clarity)
 
 ### A. Recommended Naming Conventions
@@ -336,6 +347,9 @@ Example:
 - Dimensions: `dim_property`, `dim_comp_set`
 
 ---
+
+<br>
+<br>
 
 ### B. Minimum Required Base Metrics (Best Practice)
 
@@ -354,6 +368,9 @@ This allows recompilation of:
 
 ---
 
+<br>
+<br>
+
 ### C. Data Pipeline Guidance
 
 Recommended flow:
@@ -368,6 +385,9 @@ Recommended flow:
 
 ---
 
+<br>
+<br>
+
 ### D. Common Failure Points
 
 - Missing property_code in filename
@@ -377,6 +397,9 @@ Recommended flow:
 - Duplicate rows across comp sets
 
 ---
+
+<br>
+<br>
 
 ### E. Suggested Enhancements
 
