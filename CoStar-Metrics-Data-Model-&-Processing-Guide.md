@@ -130,7 +130,6 @@ PY = TY / (1 + pct_chg)
 ```
 
 <br>
-<br>
 
 ### Percent Change Fields
 
@@ -140,7 +139,6 @@ cs_{{metric}}_pct_chg
 industry_{{metric}}_pct_chg
 ```
 
-<br>
 <br>
 
 ### Index Calculations
@@ -154,7 +152,6 @@ industry_{{metric}}_index
 industry_{{metric}}_index_py
 ```
 
-<br>
 <br>
 
 > Note: Index values typically represent relative performance vs comp set or industry.
@@ -175,9 +172,8 @@ industry_{{metric}}_index_py
 To facilitate easier identification compared to the standard 3-6 digit STR ID, hotels can request a unique 6-character "property_code" be appended to the CoStar report filename.
 
 <br>
-<br>
 
-# File Processing Logic
+### File Processing Logic
 When processing the file, the system can identify the property and/r property_code using one of three fallback methods:
 
 ### 1. Primary (Preferred)
@@ -186,17 +182,11 @@ When processing the file, the system can identify the property and/r property_co
 
 If the filename contains a 6-character property code (e.g., "MSPHEH"), it must be parsed and recorded as a global variable for that notebook session.
 
-<br>
-<br>
-
 ### 2. Secondary
 - Extract STR ID
 
 Secondary Method: If no property code is present, the STR ID should be parsed as an alternative lookup reference.
 Tertiary Method: If neither code is available, the process should locate and use the hotel name. This ensures that the data team can successfully complete their initial tasks.
-
-<br>
-<br>
 
 ### 3. Tertiary
 - Match using `property_name`
@@ -213,16 +203,14 @@ This identifier, along with other critical metadata, is maintained in the metric
 
 To simplify identification, each cs_id is mapped to a cs_no (e.g., Set01, Set02), allowing for easy reference within the dataset. It should also correspond with the the suffix identifier on each tab after the tab name.
 
-### Potential Change Scenarios
+## Potential Change Scenarios
 There are two primary scenarios regarding competitive set adjustments:
 
-<br>
 <br>
 
 ** Scenario 1: Set Reclassification.  **
 A hotel might move a tertiary set (Set03) to its primary position. This changes the benchmark comparisons for the initial CoStar report tabs (labeled "_1"). The system identifies this through cs_id validation.
 
-<br>
 <br>
 
 ** Scenario 2:  **
@@ -234,6 +222,8 @@ When a match is found, the process will be able to match the row and pull the me
 
 <br>
 <br>
+
+
 ## 6. Data Validation Requirements
 
 - Every processed row must validate against `metrics_fact_costar`
@@ -376,9 +366,6 @@ Example:
 
 ---
 
-<br>
-<br>
-
 ### B. Minimum Required Base Metrics (Best Practice)
 
 To ensure reproducibility of all calculations, always store:
@@ -396,9 +383,6 @@ This allows recompilation of:
 
 ---
 
-<br>
-<br>
-
 ### C. Data Pipeline Guidance
 
 Recommended flow:
@@ -413,9 +397,6 @@ Recommended flow:
 
 ---
 
-<br>
-<br>
-
 ### D. Common Failure Points
 
 - Missing property_code in filename
@@ -425,9 +406,6 @@ Recommended flow:
 - Duplicate rows across comp sets
 
 ---
-
-<br>
-<br>
 
 ### E. Suggested Enhancements
 
