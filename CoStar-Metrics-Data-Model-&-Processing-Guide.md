@@ -57,6 +57,9 @@ This document defines the required schema, processing logic, and data handling s
 
 ---
 
+<br>
+<br>
+
 ## 2. Required Metric Structure
 
 ### Primary Metrics
@@ -75,6 +78,9 @@ metrics = occ | adr | revpar
 
 ---
 
+<br>
+<br>
+
 ## 3. Competitive Set Handling
 
 - Reports may contain multiple competitive sets
@@ -90,6 +96,9 @@ Each competitive set must be:
 - Mapped to `cs_no` (Set01, Set02, Set03)
 
 ---
+
+<br>
+<br>
 
 ## 4. Metric Expansion Logic
 
@@ -140,14 +149,14 @@ industry_{{metric}}_index_py
 
 ---
 
-
-
+<br>
+<br>
 
 ## 5. Property Identification Logic
 To facilitate easier identification compared to the standard 3-6 digit STR ID, hotels can request a unique 6-character "property_code" be appended to the CoStar report filename.
 
 
-### File Processing Logic
+# File Processing Logic
 When processing the file, the system can identify the property and/r property_code using one of three fallback methods:
 
 ### 1. Primary (Preferred)
@@ -156,12 +165,17 @@ When processing the file, the system can identify the property and/r property_co
 
 If the filename contains a 6-character property code (e.g., "MSPHEH"), it must be parsed and recorded as a global variable for that notebook session.
 
+<br>
+<br>
 
 ### 2. Secondary
 - Extract STR ID
 
 Secondary Method: If no property code is present, the STR ID should be parsed as an alternative lookup reference.
 Tertiary Method: If neither code is available, the process should locate and use the hotel name. This ensures that the data team can successfully complete their initial tasks.
+
+<br>
+<br>
 
 ### 3. Tertiary
 - Match using `property_name`
@@ -170,9 +184,10 @@ Once the property has been identified via one of these methods, the process can 
 
 ---
 
+<br>
+<br>
 
-
-### Data Management and Validation
+# Data Management and Validation
 This identifier, along with other critical metadata, is maintained in the metrics_fact_costar table. During the processing of CoStar data, this key must be verified against every response tab to ensure it aligns with the fact table. This alignment is essential for calculations that rely on the total room count within the current competitive set.
 
 To simplify identification, each cs_id is mapped to a cs_no (e.g., Set01, Set02), allowing for easy reference within the dataset. It should also correspond with the the suffix identifier on each tab after the tab name.
@@ -180,8 +195,14 @@ To simplify identification, each cs_id is mapped to a cs_no (e.g., Set01, Set02)
 ### Potential Change Scenarios
 There are two primary scenarios regarding competitive set adjustments:
 
+<br>
+<br>
+
 ** Scenario 1: Set Reclassification.  **
 A hotel might move a tertiary set (Set03) to its primary position. This changes the benchmark comparisons for the initial CoStar report tabs (labeled "_1"). The system identifies this through cs_id validation.
+
+<br>
+<br>
 
 ** Scenario 2:  **
 Component Modification. If a hotel alters the actual components of its competitive set, a new entry must be created in the metrics_fact_costar table to properly record and align the updated set.
@@ -190,7 +211,8 @@ Component Modification. If a hotel alters the actual components of its competiti
 When a match is found, the process will be able to match the row and pull the meta data for the required columns below.
 ---
 
-
+<br>
+<br>
 ## 6. Data Validation Requirements
 
 - Every processed row must validate against `metrics_fact_costar`
@@ -245,6 +267,9 @@ Once property + comp set match is confirmed, enrich with:
 ```
 cs_id = STR IDs concatenated with hyphens
 ```
+
+![alt](https://raw.githubusercontent.com/REVREBEL/Metrics-Library/main/assets/creating-the-unique-cs-id.png)
+
 
 Example:
 ```
