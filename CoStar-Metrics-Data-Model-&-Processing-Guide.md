@@ -360,10 +360,3 @@ Recommended flow:
 - Store raw ingestion snapshot before transformation
 
 ---
-
-## Source
-
-Original specification provided by user
-
-fileciteturn0file0
-
