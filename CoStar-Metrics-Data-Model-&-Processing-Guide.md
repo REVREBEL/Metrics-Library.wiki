@@ -2,6 +2,10 @@ This document defines the required schema, processing logic, and data handling s
 
 ---
 
+<br>
+<br>
+
+
 ## 1. Core Data Fields
 
 ### Property & Metadata Fields
@@ -18,6 +22,9 @@ This document defines the required schema, processing logic, and data handling s
 | brand | External lookup |
 
 ---
+
+<br>
+<br>
 
 ### Calendar & Date Fields
 
@@ -39,6 +46,9 @@ This document defines the required schema, processing logic, and data handling s
 | no_days_py | Prior year equivalent |
 
 ---
+
+<br>
+<br>
 
 ### Capacity & Derived Metrics
 
@@ -119,6 +129,9 @@ industry_{{metric}}_py
 PY = TY / (1 + pct_chg)
 ```
 
+<br>
+<br>
+
 ### Percent Change Fields
 
 ```
@@ -126,6 +139,9 @@ PY = TY / (1 + pct_chg)
 cs_{{metric}}_pct_chg
 industry_{{metric}}_pct_chg
 ```
+
+<br>
+<br>
 
 ### Index Calculations
 
@@ -137,6 +153,9 @@ cs_{{metric}}_index_py
 industry_{{metric}}_index
 industry_{{metric}}_index_py
 ```
+
+<br>
+<br>
 
 > Note: Index values typically represent relative performance vs comp set or industry.
 
@@ -155,6 +174,8 @@ industry_{{metric}}_index_py
 ## 5. Property Identification Logic
 To facilitate easier identification compared to the standard 3-6 digit STR ID, hotels can request a unique 6-character "property_code" be appended to the CoStar report filename.
 
+<br>
+<br>
 
 # File Processing Logic
 When processing the file, the system can identify the property and/r property_code using one of three fallback methods:
@@ -225,6 +246,8 @@ When a match is found, the process will be able to match the row and pull the me
 
 ---
 
+<br>
+<br>
 
 ## 7. Competitive Set Change Scenarios
 
@@ -242,6 +265,9 @@ When a match is found, the process will be able to match the row and pull the me
   - Maintain historical continuity
 
 ---
+
+<br>
+<br>
 
 ## 8. Metadata Enrichment Fields
 
@@ -262,6 +288,8 @@ Once property + comp set match is confirmed, enrich with:
 
 ---
 
+<br>
+<br>
 
 ## 9. Competitive Set ID Definition
 
