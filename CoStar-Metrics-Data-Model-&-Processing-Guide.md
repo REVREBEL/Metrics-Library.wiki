@@ -118,25 +118,18 @@ industry_{{metric}}_py
 ```
 
 ### Prior Year Calculation
-
 ```
 PY = TY / (1 + pct_chg)
 ```
 
-<br>
-
 ### Percent Change Fields
-
 ```
 {{metric}}_pct_chg
 cs_{{metric}}_pct_chg
 industry_{{metric}}_pct_chg
 ```
 
-<br>
-
 ### Index Calculations
-
 ```
 {{metric}}_index
 {{metric}}_index_py
@@ -146,12 +139,9 @@ industry_{{metric}}_index
 industry_{{metric}}_index_py
 ```
 
-<br>
-
 > Note: Index values typically represent relative performance vs comp set or industry.
 
 ### Ranking Fields
-
 ```
 {{metric}}_rank
 {{metric}}_pct_chg_rank
@@ -204,15 +194,13 @@ This identifier, along with other critical metadata, is maintained in the metric
 To simplify identification, each cs_id is mapped to a cs_no (e.g., Set01, Set02), allowing for easy reference within the dataset. It should also correspond with the the suffix identifier on each tab after the tab name.
 
 ## Potential Change Scenarios
-There are two primary scenarios regarding competitive set adjustments:
 
-<br>
+There are two primary scenarios regarding competitive set adjustments:
 
 ** Scenario 1: Set Reclassification.  **
 
 A hotel might move a tertiary set (Set03) to its primary position. This changes the benchmark comparisons for the initial CoStar report tabs (labeled "_1"). The system identifies this through cs_id validation.
 
-<br>
 
 ** Scenario 2:  **
 
@@ -284,6 +272,7 @@ Once property + comp set match is confirmed, enrich with:
 <br>
 
 ## COMPETITIVE SET ID DEFINITION
+
 ```
 cs_id = STR IDs concatenated with hyphens
 ```
@@ -407,7 +396,5 @@ Recommended flow:
 - Incorrect PY calculation when pct_chg is null
 - Week number inconsistencies
 - Duplicate rows across comp sets
-
-
 
 ---
