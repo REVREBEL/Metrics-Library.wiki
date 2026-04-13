@@ -6,7 +6,7 @@ This document defines the required schema, processing logic, and data handling s
 <br>
 
 
-## 1. Core Data Fields
+## CORE DATA FIELDS
 
 ### Property & Metadata Fields
 
@@ -70,7 +70,7 @@ This document defines the required schema, processing logic, and data handling s
 <br>
 <br>
 
-## 2. Required Metric Structure
+## REQUIRED METRIC STRUCTURE
 
 ### Primary Metrics
 
@@ -91,7 +91,7 @@ metrics = occ | adr | revpar
 <br>
 <br>
 
-## 3. Competitive Set Handling
+## COMPETITIVE SET HANDLING
 
 - Reports may contain multiple competitive sets
 - Identified via suffix:
@@ -168,27 +168,32 @@ industry_{{metric}}_index_py
 <br>
 <br>
 
-## 5. Property Identification Logic
+##  PROPERTY IDENTIFICATION LOGIC
+
 To facilitate easier identification compared to the standard 3-6 digit STR ID, hotels can request a unique 6-character "property_code" be appended to the CoStar report filename.
 
 <br>
 
 ### File Processing Logic
+
 When processing the file, the system can identify the property and/r property_code using one of three fallback methods:
 
 ### 1. Primary (Preferred)
+
 - Extract 6-character `property_code` from filename
 - Example: `MSPHEH`
 
 If the filename contains a 6-character property code (e.g., "MSPHEH"), it must be parsed and recorded as a global variable for that notebook session.
 
 ### 2. Secondary
+
 - Extract STR ID
 
 Secondary Method: If no property code is present, the STR ID should be parsed as an alternative lookup reference.
 Tertiary Method: If neither code is available, the process should locate and use the hotel name. This ensures that the data team can successfully complete their initial tasks.
 
 ### 3. Tertiary
+
 - Match using `property_name`
 
 Once the property has been identified via one of these methods, the process can proceed to query the metrics_fact_costar table using the column references detailed below. This value is stored as a session-level variable and used throughout processing.
@@ -198,7 +203,7 @@ Once the property has been identified via one of these methods, the process can 
 <br>
 <br>
 
-# Data Management and Validation
+# DATA MANAGEMENT AND VALIDATION
 This identifier, along with other critical metadata, is maintained in the metrics_fact_costar table. During the processing of CoStar data, this key must be verified against every response tab to ensure it aligns with the fact table. This alignment is essential for calculations that rely on the total room count within the current competitive set.
 
 To simplify identification, each cs_id is mapped to a cs_no (e.g., Set01, Set02), allowing for easy reference within the dataset. It should also correspond with the the suffix identifier on each tab after the tab name.
@@ -209,11 +214,13 @@ There are two primary scenarios regarding competitive set adjustments:
 <br>
 
 ** Scenario 1: Set Reclassification.  **
+
 A hotel might move a tertiary set (Set03) to its primary position. This changes the benchmark comparisons for the initial CoStar report tabs (labeled "_1"). The system identifies this through cs_id validation.
 
 <br>
 
 ** Scenario 2:  **
+
 Component Modification. If a hotel alters the actual components of its competitive set, a new entry must be created in the metrics_fact_costar table to properly record and align the updated set.
 
 When a match is found, the process will be able to match the row and pull the meta data for the required columns below.
@@ -224,7 +231,7 @@ When a match is found, the process will be able to match the row and pull the me
 <br>
 
 
-## 6. Data Validation Requirements
+## DATA VALIDATION REQUIREMENTS
 
 - Every processed row must validate against `metrics_fact_costar`
 - Ensure:
@@ -239,7 +246,7 @@ When a match is found, the process will be able to match the row and pull the me
 <br>
 <br>
 
-## 7. Competitive Set Change Scenarios
+## COMPETITIVE SET CHANGE SCENARIOS
 
 ### Scenario 1: Set Reclassification
 
@@ -259,7 +266,7 @@ When a match is found, the process will be able to match the row and pull the me
 <br>
 <br>
 
-## 8. Metadata Enrichment Fields
+## METADATA ENRICHMENT FIELDS
 
 Once property + comp set match is confirmed, enrich with:
 
@@ -281,8 +288,7 @@ Once property + comp set match is confirmed, enrich with:
 <br>
 <br>
 
-## 9. Competitive Set ID Definition
-
+## COMPETITIVE SET ID DEFINITION
 ```
 cs_id = STR IDs concatenated with hyphens
 ```
@@ -303,9 +309,9 @@ Example:
 <br>
 
 
-## 10. Week Number Logic
+## WEEK NUMBER LOGIC
 
-- Week starts: Sunday
+- Week Starts: Sunday
 - Week 1: Contains January 1
 - Increment: Each Sunday increases week number
 
@@ -316,7 +322,9 @@ Example:
 <br>
 <br>
 
-## 11. metrics_fact_costar Table Schema
+## TABLE SCHEMA
+
+metrics_fact_costar
 
 | Field | Type | Description |
 |------|------|-------------|
@@ -355,7 +363,7 @@ Example:
 <br>
 <br>
 
-## 12. Additional Implementation Notes (Added for Clarity)
+##  ADDITIONAL IMPLEMENTATION NOTES
 
 ### A. Recommended Naming Conventions
 
@@ -405,12 +413,6 @@ Recommended flow:
 - Week number inconsistencies
 - Duplicate rows across comp sets
 
----
 
-### E. Suggested Enhancements
-
-- Maintain a processed file manifest for idempotent ingestion
-- Add checksum/hash for file tracking
-- Store raw ingestion snapshot before transformation
 
 ---
