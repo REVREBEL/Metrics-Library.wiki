@@ -104,7 +104,7 @@ Each competitive set must be:
 <br>
 <br>
 
-## 4. Metric Expansion Logic
+## METRIC EXPANSION LOGIC
 
 ### Base Pattern
 
@@ -161,6 +161,7 @@ industry_{{metric}}_index_py
 
 <br>
 <br>
+
 
 ##  PROPERTY IDENTIFICATION LOGIC
 
