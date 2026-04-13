@@ -23,9 +23,6 @@ This document defines the required schema, processing logic, and data handling s
 
 ---
 
-<br>
-<br>
-
 ### Calendar & Date Fields
 
 | Field | Format / Logic |
@@ -46,9 +43,6 @@ This document defines the required schema, processing logic, and data handling s
 | no_days_py | Prior year equivalent |
 
 ---
-
-<br>
-<br>
 
 ### Capacity & Derived Metrics
 
