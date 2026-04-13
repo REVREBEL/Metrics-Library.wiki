@@ -1,4 +1,5 @@
-## 1. Core Dimension & Derived Fields
+
+## CORE DIMENSION & DERIVED FIELDS
 
 | Field | Description | Notes |
 |---|---|---|
@@ -29,7 +30,10 @@
 
 ---
 
-## 13. Known Risks & Edge Cases (Added)
+<br>
+<br>
+
+## KNOWN RISKS & EDGE CASES
 
 - Missing property_code in filename
 - Incorrect STR ID formatting
