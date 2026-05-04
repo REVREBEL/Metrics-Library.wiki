@@ -4,6 +4,8 @@ This document defines the standard naming system for database columns across the
 
 The goal is not just cleaner names. The goal is a durable semantic layer where analysts, dashboards, pipelines, and automated documentation can infer meaning from a column name without needing to inspect every upstream table.
 
+##
+
 ## Status
 
 **Version:** Draft v0.2  
