@@ -5,8 +5,15 @@ This document defines the standard naming system for database columns across the
 The goal is not just cleaner names. The goal is a durable semantic layer where analysts, dashboards, pipelines, and automated documentation can infer meaning from a column name without needing to inspect every upstream table.
 
 ##
+##
 
 ## Status
+
+**Version:** Draft v0.2  
+**Source:** Phase 1 Metadata Audit: Hotel Analytics Data Warehouse  
+**Scope:** BigQuery analytics, snapshots, views, dimensions, mapped source tables, reporting tables, and derived metrics  
+**Primary objective:** Standardize column names, values, mappings, and metric references before broader schema cleanup and documentation work begins.
+
 
 **Version:** Draft v0.2  
 **Source:** Phase 1 Metadata Audit: Hotel Analytics Data Warehouse  
